@@ -1,11 +1,11 @@
 import {
   type AnyStore,
+  type StoreValues,
   atom,
   batched,
   computed,
   task
 } from '../index.js'
-import type { StoreValues } from './index.js'
 
 let $word = atom<'a' | 'the'>('a')
 let $length = computed($word, word => word.length)
