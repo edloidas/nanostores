@@ -1,5 +1,5 @@
-import type { StoreValues } from '../computed/index.d.ts'
-import type { AnyStore, Store, StoreValue } from '../index.js'
+import type { StoreValues } from '../computed/index.js'
+import type { Store, StoreValue } from '../index.js'
 
 interface Effect {
   <OriginStore extends Store>(
@@ -25,8 +25,8 @@ interface Effect {
    * })
    * ```
    */
-  <OriginStores extends AnyStore[]>(
-    stores: [...OriginStores],
+  <OriginStores extends readonly Store[]>(
+    stores: readonly [...OriginStores],
     cb: (...values: StoreValues<OriginStores>) => (() => void) | void
   ): () => void
 }
