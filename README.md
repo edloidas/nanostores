@@ -450,6 +450,9 @@ const User = mapCreator((store, id) => {
 let user1 = User('1')
 ```
 
+In TypeScript, pass the store value type to `mapCreator<Value>()` explicitly.
+TypeScript cannot infer it from `store.set()` calls inside the initializer.
+
 ### Tasks
 
 `startTask()` and `task()` can be used to mark all async operations
