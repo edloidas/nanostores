@@ -128,7 +128,7 @@ test('supports the same listeners', () => {
     if (key !== undefined) events.push(`${key}: ${value[key]}`)
   }
 
-  let $store = map<{ a: number }>()
+  let $store = map({ a: 0 })
 
   onMount($store, () => {
     return () => {

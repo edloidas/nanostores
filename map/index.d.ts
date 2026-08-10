@@ -142,12 +142,24 @@ export interface PreinitializedMapStore<
 }
 
 /**
+ * Create map store without initial value.
+ *
+ * Every property in `Value` is optional. `set()` accepts partial values.
+ *
+ * @returns The store object with methods to subscribe.
+ */
+export function map<
+  Value extends object,
+  StoreExt extends object = object
+>(): PreinitializedMapStore<Partial<Value>> & StoreExt
+
+/**
  * Create map store. Map store is a store with key-value object
  * as a store value.
  *
- * @param init Initialize store and return store destructor.
+ * @param value Initial store value.
  * @returns The store object with methods to subscribe.
  */
 export function map<Value extends object, StoreExt extends object = object>(
-  value?: Value
+  value: Value
 ): PreinitializedMapStore<Value> & StoreExt
