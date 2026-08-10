@@ -1,4 +1,6 @@
 import { atom, ReadableAtom, readonlyType } from '../index.js'
+// THROWS has no exported member 'notifyId'
+import { notifyId } from './index.js'
 
 let $store = atom<{ value: string }>({ value: '1' })
 
@@ -37,3 +39,5 @@ let readonlyAtom: ReadableAtom<string> = $store4
 let readonlyStore = readonlyType($store)
 // THROWS Property 'set' does not exist on type 'ReadableAtom
 readonlyStore.set({ value: 'no' })
+
+console.log(notifyId)
